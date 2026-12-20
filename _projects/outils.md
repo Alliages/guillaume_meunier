@@ -1,5 +1,5 @@
 ---
-# Vignette d'accueil vers la page /outils/ (2e vignette : juste après Ressources, dont la date est la plus ancienne)
+# Vignette d'accueil vers la page /outils/ (2e vignette : juste après Ressources, dont la date est la plus ancienne). Sans option « border » : pas de contour, titre normal.
 date: 2023-01-01
 published: true
 title: "Outils"
@@ -13,5 +13,4 @@ time_period: 2026
 thumbnail: "/projects/outils/outils.jpg"
 url: "/outils/"
 lien: "/outils/"
-border: YES
 ---
