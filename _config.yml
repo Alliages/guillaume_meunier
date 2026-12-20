@@ -73,6 +73,8 @@ navigation:
     url: /
   - title: Ressources
     url: /ressources/
+  - title: Outils
+    url: /outils/
   - title: À propos
     url: /about/
   - title: Contact
