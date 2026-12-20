@@ -1,0 +1,96 @@
+---
+layout: page
+title: Outils
+permalink: /outils/
+priority: 0.9
+description: "Mes outils en ligne : seuils RE2020, biotope (CBSh), sévérité climatique d'été et suivi du réchauffement. Sans installation, sans compte."
+---
+{% comment %}
+  Page Outils (/outils/) : une carte par outil, filtres par thème.
+  Données : _data/outils.yml (ajouter un outil = copier un bloc de ce fichier).
+  Logique : _includes/javascript/outils.js · Styles : _sass/site/layouts/_outils.scss
+{% endcomment %}
+{% assign d = site.data.outils %}
+
+<div class="outils">
+
+  <header class="outils-intro">
+    <h1 class="type-level-1">{{ d.page.titre }}</h1>
+    <p class="paragraph-normal">{{ d.page.intro }}</p>
+  </header>
+
+  <!-- Filtres par thème -->
+  <section class="outils-filtres" aria-label="Filtrer par thème">
+    <button type="button" class="outils-puce" data-theme="all" aria-pressed="true">Tous</button>
+    {% for t in d.themes %}
+    <button type="button" class="outils-puce" data-theme="{{ t.id }}" aria-pressed="false">{{ t.label }}</button>
+    {% endfor %}
+  </section>
+
+  <!-- Une carte par outil -->
+  <div class="outils-liste">
+    {% for o in d.outils %}
+    <article class="outil" id="{{ o.id }}" data-theme="{{ o.theme }}">
+
+      <header class="outil-tete">
+        <img class="outil-icone" src="{{ o.icone | prepend: site.baseurl }}" alt="" width="72" height="72">
+        <div>
+          <h2 class="outil-nom">{{ o.nom }}</h2>
+          <p class="outil-accroche">{{ o.accroche }}</p>
+        </div>
+      </header>
+
+      <p class="outil-description">{{ o.description }}</p>
+
+      <dl class="outil-infos">
+        <div><dt>Pour qui</dt><dd>{{ o.pour_qui }}</dd></div>
+        <div><dt>Ne fait pas</dt><dd>{{ o.ne_fait_pas }}</dd></div>
+        {% if o.voisins and o.voisins.size > 0 %}
+        <div>
+          <dt>Voisins</dt>
+          <dd>
+            {% for v in o.voisins %}
+              {% if v.outil %}
+                {% assign cible = d.outils | where: "id", v.outil | first %}
+                <a href="#{{ cible.id }}">{{ cible.nom }}</a>
+              {% elsif v.url != "" and v.url %}
+                <a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.nom }}</a>
+              {% else %}
+                {{ v.nom }}
+              {% endif %}
+              {% unless forloop.last %} · {% endunless %}
+            {% endfor %}
+          </dd>
+        </div>
+        {% endif %}
+      </dl>
+
+      <ul class="outil-pastilles">
+        {% for p in o.pastilles %}<li>{{ p }}</li>{% endfor %}
+        {% if o.version != "" and o.version %}<li>v{{ o.version }}</li>{% endif %}
+      </ul>
+
+      {% if o.credit %}<p class="outil-credit">{{ o.credit }}</p>{% endif %}
+
+      <p class="outil-actions">
+        <a class="button-secondary" href="{{ o.lien }}" target="_blank" rel="noopener">{{ o.lien_texte | default: "Ouvrir l'outil" }}</a>
+        {% if o.code != "" and o.code %}<a class="outil-code" href="{{ o.code }}" target="_blank" rel="noopener">Code source</a>{% endif %}
+      </p>
+
+    </article>
+    {% endfor %}
+  </div>
+
+  <!-- Rubrique « Avant de créer un outil » -->
+  <aside class="outils-avant">
+    <h2 class="outils-avant-titre">{{ d.avant_de_creer.titre }}</h2>
+    <p>{{ d.avant_de_creer.texte }}</p>
+  </aside>
+
+  <p class="outils-pied">{{ d.page.pied | replace: "github.com/Alliages", '<a href="https://github.com/Alliages" target="_blank" rel="noopener">github.com/Alliages</a>' }}</p>
+
+</div>
+
+<script>
+  {% include javascript/outils.js %}
+</script>

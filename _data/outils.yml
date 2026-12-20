@@ -1,0 +1,101 @@
+# Données de la page /outils/ (une entrée par outil).
+# Pour ajouter un outil : copier un bloc de la liste « outils », changer l'id, le thème et les textes.
+# Ton des textes : celui des README (direct, sans jargon). Brouillon à relire.
+
+# ---------------------------------------------------------------------------
+# Textes de la page
+# ---------------------------------------------------------------------------
+page:
+  titre: "Mes outils en ligne"
+  intro: "RE2020, climat et biodiversité. Sans installation, sans compte."
+  pied: "Code source et historique des versions : github.com/Alliages"
+
+# Rubrique « Avant de créer un outil » (version 2 : grille thèmes × usages, outils d'autres auteurs)
+avant_de_creer:
+  titre: "Avant de créer un outil, regardez si cela existe"
+  texte: "Un outil proche existe-t-il ici ou ailleurs ? Peut-on l'étendre plutôt que le refaire ? Qui le maintiendra ?"
+
+# ---------------------------------------------------------------------------
+# Thèmes (filtres de la page)
+# ---------------------------------------------------------------------------
+themes:
+  - id: re2020
+    label: "RE2020"
+  - id: climat
+    label: "Climat"
+  - id: biodiversite
+    label: "Biodiversité"
+
+# ---------------------------------------------------------------------------
+# Outils
+#   voisins : liste d'outils proches ; « outil » renvoie à l'id d'un outil de cette liste,
+#             sinon « nom » + « url » pour un outil d'un autre auteur (url vide = pas de lien).
+#   lien vide = à compléter avant publication.
+# ---------------------------------------------------------------------------
+outils:
+
+  - id: seuils-re2020
+    nom: "Seuils RE2020"
+    theme: re2020
+    icone: "/images/outils/seuils-re2020.svg"
+    accroche: "Les 6 seuils réglementaires RE2020 d'un projet neuf"
+    description: "Vous décrivez votre projet (usage, département, altitude, surface…), l'outil affiche les six seuils RE2020 (Bbio, Icconstruction...) à respecter et le détail du calcul. Il permet de sauvegarder ou partager un résultat."
+    pour_qui: "MOA, architectes, bureaux d'études"
+    ne_fait_pas: "Les projets multi-usages au prorata des surfaces. Outil non officiel : à vérifier avant tout usage réglementaire."
+    voisins:
+      - nom: "Site officiel de la RE2020"
+        url: "https://rt-re-batiment.developpement-durable.gouv.fr/re2020-r320.html"
+      - outil: severite-nv50
+    pastilles: ["Streamlit", "Sauvegarde des saisies"]
+    version: "1.2.0"
+    credit: "Avec l'aide du Hub des Prescripteurs Bas Carbone"
+    lien: "https://seuils-re2020.streamlit.app/"
+    code: "https://github.com/Alliages/seuils-re2020"
+
+  - id: cbsh-visuel
+    nom: "CBSh visuel"
+    theme: biodiversite
+    icone: "/images/outils/cbsh-visuel.svg"
+    accroche: "Le biotope surfacique d'une parcelle, en deux scénarios"
+    description: "Calcule et compare le CBSh (coefficient de biotope surfacique harmonisé) de deux scénarios d'un même projet, sur un axo illustré. Aucune installation : vos données restent dans votre navigateur."
+    pour_qui: "MOA, architectes, premiers pas avec l'indicateur"
+    ne_fait_pas: "Ce n'est pas l'outil du CSTB, qui est propriétaire : seule la méthode de Cap 2030 est reprise. Version test, les valeurs de départ sont des exemples."
+    voisins:
+      - nom: "Outil en ligne du CSTB (Cap 2030)"
+        url: "https://cap2030-gt7-biodiv.dimn-cstb.fr/webapp/"
+    pastilles: ["100 % local", "Aucune dépendance"]
+    version: "0.9.8 (test)"
+    lien: "https://alliages.github.io/CBSh_visuel/"
+    code: "https://github.com/Alliages/CBSh_visuel"
+
+  - id: severite-nv50
+    nom: "Sévérité climatique d'été"
+    theme: climat
+    icone: "/images/outils/severite-nv50.svg"
+    accroche: "Une adresse, trois classes, l'été moyen de 2050"
+    description: "Recherchez une adresse ou zoomez sur une ville, la carte indique sa classe de sévérité climatique d'été en 2050. Carte du CSTB et de Nos Villes à 50 °C."
+    pour_qui: "Tous les professionnels"
+    ne_fait_pas: "Qualifie le climat d'une adresse, pas le confort d'un bâtiment donné."
+    voisins:
+    pastilles: ["CSTB", "Nos Villes à 50 °C"]
+    version: "1.0"
+    lien: "https://nosvillesa50.fr/"
+    lien_texte: "Ouvrir via le site NV50"   # facultatif : libellé du bouton (par défaut « Ouvrir l'outil »)
+    code: ""
+
+  - id: suivi-rechauffement
+    nom: "Suivi du réchauffement"
+    theme: climat
+    icone: "/images/outils/suivi-rechauffement.svg"
+    accroche: "Le seuil de 1,5 °C, mois par mois"
+    description: "Reprend la méthode du Global Temperature Trend Monitor de Copernicus, dont l'application officielle n'est plus mise à jour depuis août 2026. Mise à jour automatique chaque mois, avec exports (données, images, GIF)."
+    pour_qui: "Tous publics, utile pour illustrer une présentation"
+    ne_fait_pas: "Pas une prévision : la date du 1,5 °C extrapole la tendance des 30 dernières années. Outil non officiel."
+    voisins:
+      - nom: "Application d'origine (Copernicus C3S)"
+        url: "https://apps.climate.copernicus.eu/global-temperature-trend-monitor/"
+      - outil: severite-nv50
+    pastilles: ["Mise à jour mensuelle"]
+    version: "1.3"
+    lien: "https://alliages.github.io/suivi-rechauffement-global/"
+    code: "https://github.com/Alliages/suivi-rechauffement-global"

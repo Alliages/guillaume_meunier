@@ -1,0 +1,155 @@
+// Page Outils (/outils/) : une carte par outil, filtres par thème
+// Réutilise les variables du site (couleurs, tailles) et le bouton .button-secondary
+$outils-largeur: rem(1100px);
+$outils-icone: rem(72px);
+$outils-fond-carte: rgba(255, 255, 255, .03);
+
+.outils {
+  max-width: $outils-largeur;
+  margin: 0 auto;
+  padding: 0 var(--page-margin) var(--page-margin);
+
+  // ── Introduction
+  .outils-intro {
+    max-width: rem(760px);
+    margin-bottom: rem(32px);
+    h1 { margin-bottom: rem(20px); }
+  }
+
+  // ── Filtres
+  .outils-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8px);
+    margin-bottom: rem(28px);
+  }
+  .outils-puce {
+    font-size: var(--font-size-small);
+    padding: rem(5px) rem(14px);
+    color: var(--color-text);
+    background: none;
+    border: 1px solid var(--color-line-subtle);
+    border-radius: rem(16px);
+    cursor: pointer;
+    &:hover { border-color: var(--color-line); }
+    &[aria-pressed="true"] { border-color: var(--color-highlight); color: var(--color-highlight); }
+  }
+
+  // ── Liste de cartes : 1 colonne sur mobile, 2 dès la tablette
+  .outils-liste {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(20px);
+    @include grid-media(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .outil {
+    display: flex;
+    flex-direction: column;
+    gap: rem(14px);
+    padding: rem(22px);
+    background: $outils-fond-carte;
+    border: 1px solid var(--color-line-subtle);
+    border-radius: 6px;
+    &[hidden] { display: none; }
+    // Cible d'un lien « Voisins » : la carte ressort un instant
+    &:target { border-color: var(--color-highlight); }
+  }
+  .outil-tete {
+    display: flex;
+    align-items: center;
+    gap: rem(16px);
+  }
+  .outil-icone { flex: none; width: $outils-icone; height: $outils-icone; }
+  .outil-nom {
+    margin: 0;
+    font-size: var(--font-size-level-3);
+    line-height: var(--line-height-tight);
+  }
+  .outil-accroche {
+    margin: rem(4px) 0 0;
+    font-size: var(--font-size-small);
+    color: var(--color-highlight);
+  }
+  .outil-description {
+    margin: 0;
+    font-size: var(--font-size-normal);
+    line-height: var(--line-height-slight, 1.45);
+  }
+
+  // ── Pour qui / Ne fait pas / Voisins
+  .outil-infos {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: rem(8px);
+    font-size: var(--font-size-small);
+    div { display: flex; flex-direction: column; gap: rem(2px); }
+    dt {
+      font-size: var(--font-size-xsmall);
+      letter-spacing: var(--font-letter-spacing-subtle);
+      text-transform: uppercase;
+      color: var(--color-line);
+    }
+    dd { margin: 0; }
+    a { text-decoration: underline; text-underline-offset: 2px; }
+  }
+
+  // ── Pastilles techniques
+  .outil-pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+      font-size: var(--font-size-xsmall);
+      padding: rem(2px) rem(10px);
+      border: 1px solid var(--color-line-subtle);
+      border-radius: rem(12px);
+      color: var(--color-line);
+    }
+  }
+  .outil-credit {
+    margin: 0;
+    font-size: var(--font-size-xsmall);
+    color: var(--color-line);
+  }
+
+  // ── Boutons : le bouton « Ouvrir » reste en bas de carte
+  .outil-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(20px);
+    margin: auto 0 0;
+    padding-top: rem(6px);
+  }
+  .outil-code {
+    font-size: var(--font-size-small);
+    color: var(--color-line);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    &:hover { color: var(--color-text); }
+  }
+
+  // ── Rubrique « Avant de créer un outil »
+  .outils-avant {
+    margin-top: rem(36px);
+    padding: rem(20px) rem(24px);
+    border: 1px dashed var(--color-line);
+    border-radius: 6px;
+    p { margin: 0; font-size: var(--font-size-small); color: var(--color-line); }
+  }
+  .outils-avant-titre {
+    margin: 0 0 rem(8px);
+    font-size: var(--font-size-level-3);
+  }
+
+  .outils-pied {
+    margin: rem(24px) 0 0;
+    font-size: var(--font-size-xsmall);
+    color: var(--color-line);
+    a { text-decoration: underline; }
+  }
+}
