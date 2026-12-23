@@ -8,7 +8,6 @@
 page:
   titre: "Mes outils en ligne"
   intro: "RE2020, climat et biodiversité. Sans installation, sans compte."
-  pied: "Code source et historique des versions : github.com/Alliages"
 
 # Rubrique « Avant de créer un outil » (version 2 : grille thèmes × usages, outils d'autres auteurs)
 avant_de_creer:

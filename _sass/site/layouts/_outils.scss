@@ -146,10 +146,4 @@ $outils-fond-carte: rgba(255, 255, 255, .03);
     font-size: var(--font-size-level-3);
   }
 
-  .outils-pied {
-    margin: rem(24px) 0 0;
-    font-size: var(--font-size-xsmall);
-    color: var(--color-line);
-    a { text-decoration: underline; }
-  }
 }
